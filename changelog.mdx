@@ -1,0 +1,161 @@
+---
+title: Changelog
+description: Track the evolution of BoneAmanita with detailed release notes on new features, bug fixes, and improvements.
+---
+
+## Recent Releases
+
+Stay updated with the latest improvements in BoneAmanita, your recursive linguistics engine for narrative composting. Review changes below to understand new capabilities in linguistics processing, stability fixes, and migration paths for breaking updates.
+
+<Callout kind="info">
+Check your current version with `boneamanita --version` and upgrade using your package manager.
+</Callout>
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added recursive narrative composting mode that iteratively refines prose for clarity and impact
+- Introduced linguistics depth parameter to control analysis granularity (`depth: 1-5`)
+
+## Improvements
+
+- Enhanced writing bully feedback with personalized style suggestions based on user history
+- Optimized token processing speed by `>30%` for large documents
+
+## Bug Fixes
+
+- Fixed infinite recursion in complex sentence parsing
+- Resolved edge cases in multilingual narrative composting
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Support for custom linguistics rulesets via JSON configuration
+- Integrated real-time preview for composting transformations
+
+## Bug Fixes
+
+- Patched memory leaks during prolonged writing sessions
+- Corrected false positives in style violation detection
+
+## Deprecations
+
+- Legacy `parseSimple()` method deprecated; migrate to `parseRecursive()`
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+
+## Breaking Changes
+
+- Restructured core API; `analyzeText()` now requires `{recursive: true}` option
+- Migration guide: Update calls to new signature shown below
+
+<CodeGroup tabs="JavaScript,Python">
+```javascript
+// Old (v0.x)
+const result = analyzeText("Your prose here");
+
+// New (v1.0.0+)
+const result = analyzeText("Your prose here", { recursive: true, depth: 3 });
+```
+
+```python
+# Old (v0.x)
+result = analyze_text("Your prose here")
+
+# New (v1.0.0+)
+result = analyze_text("Your prose here", recursive=True, depth=3)
+```
+</CodeGroup>
+
+## New Features
+
+- Initial release of recursive linguistics engine
+- Core narrative composting pipeline
+- Writing improvement enforcer with real-time feedback
+
+</Update>
+
+## Upgrading BoneAmanita
+
+Follow these steps to upgrade safely and handle any breaking changes.
+
+<Steps>
+  <Step title="Backup Your Config" icon="database">
+
+    Save your current linguistics rulesets and project files.
+
+  </Step>
+  <Step title="Update Package" icon="download">
+
+    <Tabs>
+      <Tab title="npm" icon="package">
+````bash
+npm uninstall boneamanita
+npm install boneamanita@latest
+````
+      </Tab>
+      <Tab title="yarn" icon="package">
+````bash
+yarn remove boneamanita
+yarn add boneamanita@latest
+````
+      </Tab>
+    </Tabs>
+
+  </Step>
+  <Step title="Run Migration" icon="settings">
+
+    Execute the built-in migration script:
+
+````bash
+boneamanita migrate --from v1.1.0
+````
+
+  </Step>
+  <Step title="Test Your Setup" icon="check-circle">
+
+    Validate with a sample narrative:
+
+```javascript
+const result = await boneamanita.compost("Draft your story here", { depth: 3 });
+console.log(result.improvedText);
+```
+
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+After upgrading, review the [API Reference](/api-reference) for updated parameter types like `{depth}`.
+</Callout>
+
+## Quick Links
+
+<Columns cols={3}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Get running in minutes.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your linguistics sessions.
+  </Card>
+  <Card title="Configuration" icon="settings" href="/configuration">
+    Customize rulesets.
+  </Card>
+</Columns>
+
+<Expandable title="Future Plans" default-open="false">
+
+## Roadmap Highlights
+
+- v1.3.0: AI-powered style emulation (target: Q4 2024)
+- v2.0.0: Multi-user collaborative composting (target: Q1 2025)
+- Deprecate flat parsing entirely in favor of recursive mode
+
+Follow [GitHub Releases](https://github.com/aedmark/BoneAmanita/releases) for beta access.
+
+</Expandable>

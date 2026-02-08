@@ -1,0 +1,136 @@
+---
+title: Introduction to BoneAmanita
+description: Discover BoneAmanita, a recursive linguistics engine designed for narrative composting and improving writing skills through structured feedback.
+---
+
+<Callout kind="info" title="Starter Kit Template">
+  This documentation was generated as a starter kit template based on your brand. Please review and customize the content to accurately reflect your product's features, APIs, and capabilities.
+</Callout>
+
+## Overview
+
+BoneAmanita is a recursive linguistics engine that helps you compost narratives and refine your writing. It analyzes text structures, identifies patterns, and provides constructive feedback to elevate your prose. Whether you are a novelist building worlds or a developer integrating linguistic tools, BoneAmanita pushes you toward sharper, more compelling writing through iterative analysis.
+
+You can install it via npm and start composting narratives immediately. Basic use cases include breaking down story arcs, optimizing sentence flow, and generating revision suggestions.
+
+## Key Features
+
+<Columns cols={3}>
+  <Card title="Narrative Composting" icon="book-open" href="#quick-start">
+    Decompose complex stories into reusable linguistic elements. Build richer narratives from fragmented ideas.
+  </Card>
+  <Card title="Recursive Analysis" icon="zap" href="/quickstart">
+    Dive deep into text layers with self-improving algorithms that refine insights over multiple passes.
+  </Card>
+  <Card title="Writing Feedback" icon="edit-3" href="/guides">
+    Get targeted critiques that bully you into better habits, like varying sentence length and eliminating cliches.
+  </Card>
+</Columns>
+
+## Installation Prerequisites
+
+Before diving in, ensure you have:
+
+- Node.js `{>=18.0.0}`
+- npm `{>=9.0.0}` or yarn
+- A text editor like VS Code
+
+<Callout kind="tip">
+  Run `node --version` and `npm --version` to verify your setup.
+</Callout>
+
+## Quick Start
+
+Follow these steps to analyze your first narrative.
+
+<Steps>
+  <Step title="Install BoneAmanita" icon="download">
+    Use your preferred package manager.
+
+    <CodeGroup tabs="npm,yarn,pnpm">
+      ```bash
+      npm install boneamanita
+      ```
+      ```bash
+      yarn add boneamanita
+      ```
+      ```bash
+      pnpm add boneamanita
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Initialize Project" icon="settings">
+    Create a new directory and initialize.
+
+    ```bash
+    mkdir my-narrative && cd my-narrative
+    npm init -y
+    ```
+  </Step>
+  <Step title="Analyze Text" icon="search">
+    Create a sample script to compost a story snippet.
+
+    ```javascript
+    const { compostNarrative } = require('boneamanita');
+
+    const text = `
+      The hero journeyed through the dark forest, seeking the ancient relic.
+      Shadows whispered secrets, but courage prevailed.
+    `;
+
+    const insights = compostNarrative(text);
+    console.log(insights);
+    // Output: { patterns: ['heroic arc'], suggestions: ['Vary rhythm'] }
+    ```
+
+    Run with `node analyze.js`.
+  </Step>
+  <Step title="Review Feedback" icon="check-circle">
+    Iterate based on the recursive output. Refine your text and re-run.
+  </Step>
+</Steps>
+
+## Basic Use Cases
+
+Use BoneAmanita for:
+
+- **Story Breakdown**: Identify motifs and compost them into new tales.
+- **Style Improvement**: Receive feedback on pacing, vocabulary, and structure.
+- **Developer Integration**: Embed in apps for real-time writing aids via `{https://api.example.com/v1/analyze}`.
+
+<Tabs>
+  <Tab title="Writers" icon="edit">
+    Paste drafts to get instant composted elements.
+  </Tab>
+  <Tab title="Developers" icon="code">
+    ```javascript
+    // API call example
+    fetch('https://api.example.com/v1/analyze', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer YOUR_API_KEY' },
+      body: JSON.stringify({ text: 'Your story here' })
+    });
+    ```
+  </Tab>
+</Tabs>
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Quickstart Guide" icon="rocket" href="/quickstart">
+    Detailed setup and first project.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your API access.
+  </Card>
+  <Card title="Guides" icon="book-open" href="/guides">
+    Advanced narrative techniques.
+  </Card>
+  <Card title="Changelog" icon="git-branch" href="/changelog">
+    Latest updates and features.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Explore the quickstart next to build your first composting workflow. Customize these docs to match your needs.
+</Callout>

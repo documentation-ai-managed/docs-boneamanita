@@ -1,0 +1,186 @@
+---
+title: Basic Usage and Examples
+description: Learn how to integrate BoneAmanita into your writing workflow with practical examples and patterns.
+---
+
+## Overview
+
+BoneAmanita provides a recursive linguistics engine that analyzes your text, composts narrative elements, and offers constructive feedback to refine your writing. You can load the engine, process drafts, generate insights, and customize its behavior for deeper analysis.
+
+<Callout kind="info">
+Install BoneAmanita via npm before starting.
+</Callout>
+
+## Quick Installation and Initialization
+
+Follow these steps to set up BoneAmanita in your Node.js project.
+
+<Steps>
+  <Step title="Install the Package" icon="download">
+    Run the installation command in your project directory.
+
+    <CodeGroup tabs="npm,yarn">
+      ```bash
+      npm install boneamanita
+      ```
+      ```bash
+      yarn add boneamanita
+      ```
+    </CodeGroup>
+  </Step>
+
+  <Step title="Initialize the Engine" icon="settings">
+    Import and create an instance with default settings.
+
+````javascript
+import BoneAmanita from 'boneamanita';
+
+const engine = new BoneAmanita({
+  recursionDepth: 3,
+  compostMode: 'narrative'
+});
+````
+
+  </Step>
+
+  <Step title="Verify Setup" icon="check-circle">
+    Test with a simple process call.
+
+````javascript
+console.log(engine.process('The quick brown fox jumps over the lazy dog.'));
+````
+
+  </Step>
+</Steps>
+
+## Processing Text for Analysis
+
+Send your text to the engine for linguistic breakdown. It recursively evaluates structure, vocabulary density, and narrative flow.
+
+```javascript
+const inputText = `
+In the dim light of the forest, shadows danced like forgotten memories.
+The hero paused, heart pounding, as the ancient tree whispered secrets.
+`;
+
+const analysis = engine.process(inputText);
+console.log(analysis);
+```
+
+Expected output structure:
+
+```json
+{
+  "structure": "fragmented",
+  "vocabulary": "evocative",
+  "recursionLevels": 3,
+  "issues": ["overuse of metaphors"]
+}
+```
+
+<Callout kind="tip">
+Process shorter paragraphs first to iterate quickly during drafting.
+</Callout>
+
+## Generating Narrative Compost Feedback
+
+Use the `generateCompost` method to get actionable suggestions. Switch modes via tabs for different feedback styles.
+
+<Tabs>
+  <Tab title="Concise" icon="edit-3">
+    Focuses on brevity and punchy prose.
+
+````javascript
+const feedback = engine.generateCompost(inputText, { mode: 'concise' });
+console.log(feedback.suggestions);
+// Output: ["Trim 'dim light of the forest' to 'twilight woods' for impact."]
+````
+
+  </Tab>
+
+  <Tab title="Expansive" icon="maximize">
+    Builds out underdeveloped ideas.
+
+````javascript
+const feedback = engine.generateCompost(inputText, { mode: 'expansive' });
+console.log(feedback.expansions);
+// Output: ["Expand 'whispered secrets' with sensory details: rustling leaves carrying echoes of lost lovers."]
+````
+
+  </Tab>
+
+  <Tab title="Critical" icon="alert-triangle">
+    Harsh feedback to bully better writing.
+
+````javascript
+const feedback = engine.generateCompost(inputText, { mode: 'critical' });
+console.log(feedback.critiques);
+// Output: ["Clichéd forest trope. Rewrite or face mediocrity."]
+````
+
+  </Tab>
+</Tabs>
+
+## Customizing Recursion Depth
+
+Adjust recursion for shallow scans or deep dives. Higher depths reveal nested patterns but increase processing time.
+
+<Expandable title="Advanced Recursion Options" default-open="false">
+Set depth dynamically:
+
+```javascript
+engine.setRecursionDepth(5); // Deep analysis
+
+const deepAnalysis = engine.process(longDraft);
+```
+
+| Depth | Use Case | Performance |
+|-------|----------|-------------|
+| 1-2   | Quick edits | Fast |
+| 3-5   | Full drafts | Medium |
+| 6+    | Experimental | Slow |
+
+<Callout kind="alert">
+Depth >7 may cause stack overflows on large texts.
+</Callout>
+</Expandable>
+
+## Integration Patterns
+
+Integrate BoneAmanita into editors or scripts with these common patterns.
+
+<Columns cols={2}>
+  <Card title="VS Code Extension" icon="code" href="#">
+    Hook into `onSave` event for auto-analysis.
+  </Card>
+
+  <Card title="CLI Script" icon="terminal" href="#">
+    Build a wrapper script for batch processing files.
+  </Card>
+
+  <Card title="Web App" icon="globe" href="#">
+    Expose via API at `https://api.example.com/analyze`.
+  </Card>
+</Columns>
+
+```bash
+# Example CLI usage
+node analyze.js mydraft.txt
+```
+
+## Next Steps
+
+Explore advanced topics like custom analyzers or webhook integrations in the [Configuration](/configuration) guide.
+
+```mermaid
+graph TD
+    A[Your Text] --> B[Initialize Engine]
+    B --> C[Process Text]
+    C --> D{Recursion Depth?}
+    D -->|Shallow| E[Quick Feedback]
+    D -->|Deep| F[Narrative Compost]
+    E --> G[Edit & Iterate]
+    F --> G
+```
+
+---

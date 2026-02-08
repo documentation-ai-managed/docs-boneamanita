@@ -1,0 +1,156 @@
+---
+title: Installation Guide
+description: Get BoneAmanita up and running quickly with step-by-step instructions for different environments.
+---
+
+<Callout kind="info" title="Prerequisites">
+Before installing BoneAmanita, ensure you have:
+- Python `{3.8}` or higher
+- pip `{23.0}` or higher
+- Git (for source installation)
+- 2GB+ free disk space
+</Callout>
+
+## System Requirements
+
+BoneAmanita runs on most modern systems with Python support.
+
+| Platform | Minimum Version | Notes |
+|----------|-----------------|-------|
+| macOS    | 11+             | Apple Silicon supported |
+| Windows  | 10+             | Use PowerShell or CMD |
+| Linux    | Any distro      | Tested on Ubuntu 20.04+ |
+| Python   | 3.8+            | 3.12 recommended |
+
+<Callout kind="tip">
+Check your Python version with `python --version`.
+</Callout>
+
+## Set Up Virtual Environment
+
+Always use a virtual environment to avoid dependency conflicts.
+
+<Steps>
+  <Step title="Create Environment" icon="folder">
+    Navigate to your project directory and create a virtual environment.
+
+````bash
+python -m venv boneamanita-env
+````
+  </Step>
+
+  <Step title="Activate Environment" icon="play">
+    <Tabs>
+      <Tab title="macOS/Linux" icon="apple">
+````bash
+source boneamanita-env/bin/activate
+````
+      </Tab>
+      <Tab title="Windows" icon="monitor">
+````bash
+boneamanita-env\Scripts\activate
+````
+      </Tab>
+    </Tabs>
+  </Step>
+</Steps>
+
+## Install BoneAmanita
+
+Choose your preferred method.
+
+<CodeGroup tabs="pip,conda,source">
+````bash
+pip install boneamanita
+````
+
+````bash
+conda install -c conda-forge boneamanita
+````
+
+````bash
+git clone https://github.com/aedmark/BoneAmanita.git
+cd BoneAmanita
+pip install -e .
+````
+</CodeGroup>
+
+## Verify Installation
+
+Test that BoneAmanita works correctly.
+
+<Steps>
+  <Step title="Run Test Command" icon="check-circle">
+    Execute the version check.
+
+````bash
+boneamanita --version
+````
+
+    Expected output: `BoneAmanita v1.0.0`
+  </Step>
+
+  <Step title="Simple Test Run" icon="zap">
+    Generate a sample narrative.
+
+````bash
+boneamanita compost "Write a short story about a mushroom"
+````
+
+    You should see generated text output.
+  </Step>
+</Steps>
+
+## Troubleshooting
+
+<Expandable title="Common Issues" default-open="true">
+  **Permission errors on pip install:**
+
+  Use `--user` flag:
+````bash
+pip install --user boneamanita
+````
+
+  **Python not found:**
+
+  Install Python from [python.org](https://python.org) and ensure it's in your PATH.
+
+  **Virtual environment activation fails:**
+
+  Verify paths and shell compatibility. Restart your terminal.
+
+  **Import errors after install:**
+
+  Reactivate your virtual environment and reinstall:
+````bash
+pip install --upgrade boneamanita
+````
+</Expandable>
+
+<Expandable title="Advanced: Proxy Configuration">
+  Behind a corporate proxy? Set environment variables:
+
+````bash
+export HTTP_PROXY=http://proxy.company.com:8080
+export HTTPS_PROXY=http://proxy.company.com:8080
+pip install boneamanita
+````
+</Expandable>
+
+## Next Steps
+
+<Columns cols={3}>
+  <Card title="Introduction" icon="book-open" href="/introduction">
+    Learn core concepts of BoneAmanita.
+  </Card>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Build your first narrative compost.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your API integrations.
+  </Card>
+</Columns>
+
+<Callout kind="success">
+Installation complete! Run `boneamanita --help` to explore commands.
+</Callout>
